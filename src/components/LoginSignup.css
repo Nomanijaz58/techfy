@@ -148,9 +148,9 @@
 }
 
 .signin-btn {
-  background: #fd5a5e;
+  background: #ff6b35;
   color: white;
-  border: 2px solid;
+  border: none;
   padding: 15px 30px;
   border-radius: 25px;
   font-size: 1rem;
@@ -161,7 +161,7 @@
 
 .signin-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(253, 90, 94, 0.3);
+  box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
 }
 
 /* Sign Up Section */
@@ -173,7 +173,7 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: #fd5a5e;
+  background: #ff6b35;
   color: white;
 }
 
