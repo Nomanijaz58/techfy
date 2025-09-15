@@ -7,26 +7,49 @@
   border-radius: 20px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  transition: all 0.6s ease;
   position: relative;
 }
 
-.login-signup-container.signup-mode {
-  /* Remove the flip transform that was causing mirrored text */
+.movable-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 40px;
+  text-align: center;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transform: translateX(0);
+  transition: transform 0.8s ease-in-out, opacity 0.3s ease-in-out;
+  position: absolute;
 }
 
+.login-signup-container.signup-mode .movable-panel {
+  transform: translateX(100%);
+}
+
+
+/* Smooth horizontal sliding effect - transforms handled by individual sections */
+
 .login-signup-container > * {
-  transition: all 0.6s ease;
+  flex-shrink: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
 }
 
 /* Sign In Section */
 .signin-section {
-  flex: 1;
-  padding: 40px 50px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  left: 0;
   background: white;
+  z-index: 2;
+}
+
+.login-signup-container.signup-mode .signin-section {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .signin-title {
@@ -119,6 +142,7 @@
 
 .form-input {
   width: 100%;
+  min-width: 300px;
   padding: 15px 20px;
   border: 2px solid #e0e0e0;
   border-radius: 10px;
@@ -157,24 +181,27 @@
   font-weight: 600;
   cursor: pointer;
   margin-top: 10px;
+  transition: all 0.3s ease;
 }
 
 .signin-btn:hover {
+  background: #e55a2b;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
 }
 
 /* Sign Up Section */
 .signup-section {
-  flex: 1;
-  padding: 40px 50px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  right: 0;
   background: #ff6b35;
   color: white;
+  z-index: 2;
+}
+
+.login-signup-container.signup-mode .signup-section {
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .signup-title {
@@ -204,28 +231,39 @@
 
 .signup-btn:hover {
   background: white;
-  color: #fd5a5e;
+  color: #ff6b35;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
 }
 
 /* Welcome Section (Signup Mode) */
 .welcome-section {
-  flex: 1;
-  padding: 40px 50px;
+  left: 0;
+  background: #ff6b35;
+  color: white;
+  z-index: 1;
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: #ff6b35;
-  color: white;
+}
+
+.login-signup-container.signup-mode .welcome-section {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .welcome-title {
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 20px;
+  text-align: center;
+  width: 100%;
 }
 
 .welcome-description {
@@ -233,6 +271,9 @@
   line-height: 1.6;
   margin-bottom: 40px;
   opacity: 0.9;
+  text-align: center;
+  width: 100%;
+  max-width: 300px;
 }
 
 .welcome-btn {
@@ -251,17 +292,28 @@
   background: white;
   color: #ff6b35;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
 }
 
 /* Create Account Section (Signup Mode) */
 .create-account-section {
-  flex: 1;
-  padding: 40px 50px;
+  right: 0;
+  background: white;
+  z-index: 1;
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: white;
+  align-items: center;
+  text-align: center;
+}
+
+.login-signup-container.signup-mode .create-account-section {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .create-title {
@@ -292,10 +344,9 @@
 }
 
 .create-btn:hover {
-  background: #ff6b35;
-  color: white;
+  background: #e55a2b;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
 }
 
 /* Responsive Design */
